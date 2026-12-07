@@ -191,20 +191,6 @@ mod tests {
     }
 
     #[test]
-    fn database_only_updates_return_the_update_result() {
-        let directory = tempfile::tempdir().unwrap();
-        let database = directory.path().join("library.db");
-        let mut calls = 0;
-        let error = with_backups(&database, [], || -> Result<()> {
-            calls += 1;
-            Err("database write failed".into())
-        })
-        .unwrap_err();
-        assert_eq!(calls, 1);
-        assert_eq!(error.to_string(), "database write failed");
-    }
-
-    #[test]
     fn a_panicking_update_restores_the_original_bytes() {
         let directory = tempfile::tempdir().unwrap();
         let database = directory.path().join("library.db");

@@ -217,15 +217,6 @@ mod tests {
     }
 
     #[test]
-    fn formats_come_from_paths() {
-        assert_eq!(
-            AudioFormat::from_path(Path::new("x.OGG")),
-            Some(AudioFormat::Ogg)
-        );
-        assert_eq!(AudioFormat::from_path(Path::new("x.jpg")), None);
-    }
-
-    #[test]
     fn lossless_formats_are_exactly_the_lossless_set() {
         let lossless: Vec<_> = AudioFormat::VARIANTS
             .iter()

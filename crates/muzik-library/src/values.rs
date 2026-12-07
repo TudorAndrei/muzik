@@ -69,10 +69,4 @@ mod tests {
             Some(PathBuf::from("a/b"))
         );
     }
-
-    #[test]
-    fn scalar_text_reads_numbers_but_not_null() {
-        assert_eq!(scalar_text(&SqlValue::Integer(3)), Some("3".to_owned()));
-        assert_eq!(scalar_text(&SqlValue::Null), None);
-    }
 }

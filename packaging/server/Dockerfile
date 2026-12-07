@@ -7,11 +7,12 @@ FROM debian:trixie-slim AS ffmpeg
 RUN apt-get update \
     && apt-get install -y --no-install-recommends xz-utils \
     && rm -rf /var/lib/apt/lists/*
-ARG FFMPEG_BUILD=autobuild-2026-11-21-12-37
-ARG FFMPEG_ARCHIVE=ffmpeg-n9.0.2-61-gd59078794d-linux64-lgpl-shared-9.0
-ARG FFMPEG_SHA256=6e3fc3aaabeff05d18c48a1353a67354b530d5d8d3d93aa0698e3b548b59ef5a
+# Month-end builds are kept for two years; other daily builds can expire.
+ARG FFMPEG_BUILD=autobuild-2026-10-31-12-59
+ARG FFMPEG_ARCHIVE=ffmpeg-n9.0.2-39-g7adfbe40dc-linux64-lgpl-shared-9.0
+ARG FFMPEG_SHA256=5a58e2dffad4835ee3418939f2676d6898489f8e047299f5f62ee0da3f8dd5dc
 ADD --checksum=sha256:${FFMPEG_SHA256} \
-    https://github.com/BtbN/FFmpeg-Builds/releases/download/${FFMPEG_BUILD}/${FFMPEG_ARCHIVE}.tar.xz \
+    https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/${FFMPEG_BUILD}/${FFMPEG_ARCHIVE}.tar.xz \
     /tmp/ffmpeg.tar.xz
 RUN mkdir -p /out \
     && tar -xJf /tmp/ffmpeg.tar.xz -C /out --strip-components=1 --wildcards \

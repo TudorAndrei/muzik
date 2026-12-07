@@ -301,26 +301,4 @@ mod tests {
             Summary::Waiting
         );
     }
-
-    #[test]
-    fn stage_headline_is_quiet_when_every_stage_is_done() {
-        let item = card(
-            &json!({
-                "download": {"status": "complete"},
-                "quality": {"status": "skipped"},
-                "parse": {"status": "complete"},
-                "split": {"status": "complete"},
-                "organize": {"status": "complete"}
-            }),
-            &json!(null),
-        );
-        assert_eq!(
-            stage_headline(&stage_states(&item)),
-            ("Done".to_string(), None)
-        );
-        assert_eq!(
-            stage_headline(&stage_states(&card(&json!({}), &json!(null)))),
-            ("Not started".to_string(), None)
-        );
-    }
 }

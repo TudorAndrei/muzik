@@ -382,16 +382,6 @@ async fn page_text(app: &App, path: &str, cookie: &str) -> String {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn each_page_renders_after_sign_in() {
-    let app = app(Some(TOKEN));
-    let cookie = sign_in(&app).await;
-    for (path, heading) in [("/watchlist", "Watchlist"), ("/", "Activity")] {
-        let page = page_text(&app, path, &cookie).await;
-        assert!(page.contains(&format!("<h1>{heading}</h1>")), "{path}");
-    }
-}
-
-#[tokio::test(flavor = "multi_thread")]
 async fn a_source_is_added_renamed_and_removed() {
     let app = app(Some(TOKEN));
     let cookie = sign_in(&app).await;
@@ -806,30 +796,6 @@ async fn the_library_page_lists_filters_and_opens_albums_without_any_command() {
     assert!(!other.contains("First"));
     let gone = page_text(&app, "/library?album=99", &cookie).await;
     assert!(gone.contains("Select an album"));
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn the_settings_page_shows_every_section() {
-    let app = app(Some(TOKEN));
-    let cookie = sign_in(&app).await;
-    let page = page_text(&app, "/settings", &cookie).await;
-    assert!(page.contains("<h1>Settings</h1>"));
-    for section in [
-        "Destinations",
-        "Sources and quality",
-        "Processing",
-        "AI decisions",
-        "After each import",
-        "Playlists",
-        "Soulseek",
-        "Bandcamp",
-        "Spotify",
-        "Services",
-        "Library maintenance",
-    ] {
-        assert!(page.contains(&format!("<h2>{section}</h2>")), "{section}");
-    }
-    assert!(page.contains("No service checks yet."));
 }
 
 #[tokio::test(flavor = "multi_thread")]

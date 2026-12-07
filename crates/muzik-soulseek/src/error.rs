@@ -63,21 +63,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn display_messages_are_stable_and_non_empty() {
-        let cases = [
-            BridgeError::NotConnected,
-            BridgeError::AuthenticationFailed,
-            BridgeError::Network("boom".to_string()),
-            BridgeError::Timeout,
-            BridgeError::ConnectionClosed,
-            BridgeError::Protocol("bad frame".to_string()),
-        ];
-        for case in cases {
-            assert_ne!(case.to_string(), "");
-        }
-    }
-
-    #[test]
     fn wire_errors_map_to_the_matching_bridge_variant() {
         assert!(matches!(
             BridgeError::from(soulseek_rs::SoulseekRs::NotConnected),

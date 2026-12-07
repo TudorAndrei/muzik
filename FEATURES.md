@@ -12,6 +12,8 @@ Source: [`features/import`](features/import).
 muzik puts the planned songs into the library folder, writes their tags, and adds them to the beets library.
 
 - The best match gives the song clean tags, a cover, and its source
+- Songs that only add a featured artist are not a compilation
+- Songs by different artists imported as they are make a compilation
 - A singleton goes to the singleton path and gets no album
 - A move removes the incoming song after the library write
 - A beets replace rule changes the destination
@@ -66,6 +68,14 @@ Before muzik imports anything, it groups the files into albums and looks for mat
 - With autotag off, muzik plans the import without MusicBrainz
 - Cancelling during the MusicBrainz search stops the plan
 
+### Songs without an album
+
+A folder with one song becomes a song without an album, so players do not show an album with one song. When tag writing is enabled, muzik removes album tags such as album, albumartist, and track. The song keeps its other tags and its cover. The song stays on an album when it is a single release or when its album is already in the library.
+
+- A song alone in its folder becomes a singleton with an embedded cover
+- A song that matches a single release stays an album
+- A song alone in its folder joins its album in the library
+
 ### Library sync
 
 muzik refreshes library entries from MusicBrainz. It updates the beets library and the tags in the audio files.
@@ -77,7 +87,7 @@ muzik refreshes library entries from MusicBrainz. It updates the beets library a
 
 muzik imports albums the way beets does: the same paths, the same library fields, and the MusicBrainz ids of the matched release.
 
-- A tagged FLAC file imported as it is gets the beets path and fields
+- A tagged FLAC file alone in its folder becomes a song without an album
 - An album matched to a recorded MusicBrainz release is imported
 
 ## Library

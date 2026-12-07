@@ -1,8 +1,9 @@
 Feature: Songs without an album
   A folder with one song becomes a song without an album, so players do not
-  show an album with one song. The song keeps its own tags and its cover. The
-  song stays on an album when it is a single release or when its album is
-  already in the library.
+  show an album with one song. When tag writing is enabled, muzik removes
+  album tags such as album, albumartist, and track. The song keeps its
+  other tags and its cover. The song stays on an album when it is a single
+  release or when its album is already in the library.
 
   Background:
     Given MusicBrainz has the release "Night Lines" by "Mara Vale" from 2021 with the id "new-release":
