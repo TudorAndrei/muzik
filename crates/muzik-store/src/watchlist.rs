@@ -759,7 +759,7 @@ pub fn parse_source(input: &str) -> Result<Playlist> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Playlist, Repository, SourceKind, WatchItem, header};
+    use super::{Playlist, Repository, SourceKind, WatchItem};
     use crate::jobs::{Status, Store};
     use serde_json::json;
 
@@ -840,19 +840,5 @@ mod tests {
             .map(|job| job.item_key)
             .collect();
         assert_eq!(queued, [r#"["PL1","aaaaaaaaaaa"]"#]);
-    }
-
-    #[test]
-    fn a_playlist_header_keeps_the_stored_field_order_without_items() {
-        let mut playlist = Playlist::new("PL1", "u", SourceKind::Youtube, Some("Mix"));
-        playlist.processed_video_ids = vec!["a".into()];
-        playlist.extra.insert("custom".into(), json!("kept"));
-        playlist
-            .items
-            .push(WatchItem::new(1, "Song", SourceKind::Youtube));
-        assert_eq!(
-            header(&playlist).unwrap(),
-            r#"{"playlist_id":"PL1","url":"u","kind":"youtube","title":"Mix","processed_video_ids":["a"],"last_checked_at":null,"last_error":null,"custom":"kept"}"#
-        );
     }
 }

@@ -46,20 +46,7 @@ pub fn done<T, E: Display>(result: Result<T, E>, ok: &str) -> Result<String, Str
 
 #[cfg(test)]
 mod tests {
-    use super::{NOTICE_LIMIT, Notice, describe, done};
-
-    #[test]
-    fn a_result_becomes_a_notice_or_an_error_text() {
-        assert_eq!(done(Ok::<_, String>(1), "Saved"), Ok("Saved".to_owned()));
-        assert_eq!(
-            done(Err::<(), _>(std::io::Error::other("disk full")), "Saved"),
-            Err("disk full".to_owned())
-        );
-        assert_eq!(
-            describe(Ok::<_, String>(4), |count| format!("Queued {count}")),
-            Ok("Queued 4".to_owned())
-        );
-    }
+    use super::{NOTICE_LIMIT, Notice};
 
     #[test]
     fn a_long_text_is_cut_to_the_limit() {

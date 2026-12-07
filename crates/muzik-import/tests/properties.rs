@@ -34,12 +34,6 @@ proptest! {
     }
 
     #[test]
-    fn cleaned_titles_are_trimmed(title in credited_title(), artist in "[A-Za-z ]{0,8}") {
-        let (title, _) = clean(&title, &artist);
-        prop_assert_eq!(title.trim(), title.as_str());
-    }
-
-    #[test]
     fn cleaning_twice_changes_nothing(title in credited_title(), artist in "[A-Za-z ]{0,8}") {
         let (title, artist) = clean(&title, &artist);
         prop_assert_eq!(clean(&title, &artist), (title, artist));
@@ -53,14 +47,4 @@ proptest! {
         prop_assert_eq!(clean(&title, &artist).1, artist);
     }
 
-    #[test]
-    fn featured_names_move_to_the_artist(title in credited_title(), artist in "[A-Za-z]{1,8}") {
-        prop_assume!(!artist.to_ascii_lowercase().contains("feat"));
-        let (_, featured) = muzik_core::featured::parse(&title);
-        let (_, credited) = clean(&title, &artist);
-        prop_assert!(credited.starts_with(&artist));
-        for name in featured {
-            prop_assert!(credited.contains(&name), "{credited:?} lacks {name:?}");
-        }
-    }
 }

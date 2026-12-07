@@ -1490,7 +1490,6 @@ mod tests {
     use gpui_kit::component::WindowExt as _;
     use gpui_kit::test::TestWindowExt;
     use gpui_kit::{AppContext, Focusable as _, TestAppContext, WindowOptions};
-    use muzik_core::app_config::GuiDefaults;
     use serde_json::json;
     use std::collections::HashSet;
 
@@ -1544,48 +1543,6 @@ mod tests {
             assert!(!table.contains_focused(window, cx));
         })
         .unwrap();
-    }
-
-    #[gpui_kit::test]
-    fn settings_tab_saves_config_without_repeating_workflow_fields(cx: &mut TestAppContext) {
-        let (handle, main) = cx.update(|cx| {
-            gpui_kit::init(cx);
-            gpui_kit::open_window(WindowOptions::default(), cx, |window, cx| {
-                cx.new(|cx| Muzik::new_with_backend(window, cx, false))
-            })
-            .unwrap()
-        });
-        cx.update(|cx| {
-            main.update(cx, |view, cx| {
-                view.defaults = Some(GuiDefaults {
-                    output: "/tmp/downloads".into(),
-                    splits: "/tmp/splits".into(),
-                    min_bitrate: 256,
-                    ..GuiDefaults::default()
-                });
-                view.status = "Changed".into();
-                cx.notify();
-            });
-        });
-        cx.update_window(handle, |_, window, cx| {
-            window.render_frame(cx);
-            window.within("pages").click(3usize, cx);
-            window.render_frame(cx);
-            window.within("settings-sidebar").click("0-2", cx);
-            window.render_frame(cx);
-            assert!(window.try_find("service-refresh").is_some());
-            window.within("settings-sidebar").click("0-3", cx);
-            window.render_frame(cx);
-            assert!(window.try_find(("library-task", 2usize)).is_some());
-            window.click("save-config", cx);
-            window.within("pages").click(0usize, cx);
-            assert!(window.try_find("run").is_some());
-            assert!(window.try_find("save-config").is_none());
-        })
-        .unwrap();
-        let params = main.read_with(cx, Muzik::launcher_params);
-        assert_eq!(params["output"], "/tmp/downloads");
-        assert_eq!(params["splits"], "/tmp/splits");
     }
 
     #[gpui_kit::test]

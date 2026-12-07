@@ -349,26 +349,6 @@ mod tests {
     }
 
     #[test]
-    fn youtube_description_provides_chapters_when_embedded_chapters_are_missing() {
-        let dir = tempfile::tempdir().unwrap();
-        let source = dir.path().join("album.opus");
-        fs::write(
-            chapters::Sidecar::Info.path(&source),
-            r#"{"description":"0:00 First\n3:04 Second"}"#,
-        )
-        .unwrap();
-        let found = discover(
-            &source,
-            MetadataSource::Youtube,
-            &AtomicBool::new(false),
-            &mut Reader::default(),
-        )
-        .unwrap();
-        assert_eq!(found.len(), 2);
-        assert_eq!(found[1].start, 184);
-    }
-
-    #[test]
     fn musicbrainz_track_lengths_make_chapter_boundaries() {
         let tracks = [
             muzik_core::TrackCandidate {

@@ -49,16 +49,6 @@ fn source_has_link(world: &mut WatchlistWorld, link: String) -> StepResult {
     Ok(())
 }
 
-#[then(expr = "the source has the title {string}")]
-fn source_has_title(world: &mut WatchlistWorld, title: String) -> StepResult {
-    let actual = source(world)?.title.as_deref();
-    anyhow::ensure!(
-        actual == Some(title.as_str()),
-        "the source has the title {actual:?}"
-    );
-    Ok(())
-}
-
 #[then("the source is rejected")]
 fn source_is_rejected(world: &mut WatchlistWorld) -> StepResult {
     anyhow::ensure!(

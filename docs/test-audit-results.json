@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-07",
+  "baseline_commit": "d4802003ff8a7296794ef97e8666c448abb7a46d",
+  "scope": "All Rust test declarations and Cucumber scenario declarations in apps, crates, and features.",
+  "audit": "test-audit.csv",
+  "before": {
+    "rust": {
+      "passed": 533,
+      "failed": 0,
+      "skipped": 2,
+      "registered": 535,
+      "run_seconds": 13.112
+    },
+    "cucumber": {
+      "passed": 225,
+      "failed": 0,
+      "skipped": 0,
+      "command_seconds": 13.13,
+      "domains": {
+        "import": 41,
+        "library": 35,
+        "sync": 36,
+        "watchlist": 82,
+        "workflow": 31
+      }
+    },
+    "documentation_tests": 0
+  },
+  "after": {
+    "rust": {
+      "passed": 515,
+      "failed": 0,
+      "skipped": 2,
+      "registered": 517,
+      "run_seconds": 15.666
+    },
+    "cucumber": {
+      "passed": 223,
+      "failed": 0,
+      "skipped": 0,
+      "command_seconds": 7.07,
+      "domains": {
+        "import": 40,
+        "library": 35,
+        "sync": 36,
+        "watchlist": 81,
+        "workflow": 31
+      }
+    },
+    "documentation_tests": 0
+  },
+  "deleted": {
+    "rust_tests": 18,
+    "scenario_declarations": 2
+  },
+  "retained": {
+    "rust_tests_including_ignored": 517,
+    "scenario_declarations": 169
+  },
+  "runtime_method": {
+    "rust": "Nextest Summary run time. Compilation is excluded.",
+    "cucumber": "Elapsed time for a Cargo test command after a separate no-run build. Includes Cargo startup and discovery.",
+    "samples_per_state": 1,
+    "interpretation": "These are single local observations. System load and generated inputs can change run time. They do not establish a stable speed change."
+  },
+  "commands": {
+    "rust": "cargo nextest run --workspace --exclude muzik-features --locked --offline --no-fail-fast",
+    "cucumber_build": "cargo test -p muzik-features --tests --locked --offline --no-run",
+    "cucumber": "/usr/bin/time -p cargo test -p muzik-features --tests --locked --offline",
+    "documentation_tests": "cargo test --workspace --doc --locked --offline",
+    "clippy": "cargo clippy --workspace --all-targets --all-features --locked --offline -- -D warnings",
+    "documentation_build": "cargo doc --workspace --no-deps --locked --offline",
+    "format": "cargo fmt --all --check",
+    "diff": "git diff --check",
+    "report_spelling": "typos docs/test-audit.csv docs/test-audit-results.json FEATURES.md",
+    "feature_markdown": "rumdl check FEATURES.md"
+  },
+  "ignored_tests": [
+    {
+      "test": "live_codex_picks_the_same_release",
+      "reason": "Calls the real Codex CLI and uses account quota."
+    },
+    {
+      "test": "searches_and_looks_up_a_release",
+      "reason": "Requires the public MusicBrainz service."
+    }
+  ],
+  "preservation_checks": [
+    {
+      "test": "the_after_import_switches_change_only_their_own_settings",
+      "fault": "Route the ReplayGain switch to the cover setting.",
+      "result": "Failed at !defaults.replaygain_after_import. The source file was then restored byte for byte."
+    },
+    {
+      "test": "rejects_wrong_title_or_duration_before_download",
+      "fault": "Remove remix from the version marker filter.",
+      "result": "Failed at the unwanted Remix rejection. The source file was then restored byte for byte."
+    }
+  ],
+  "retained_rust_test_bodies_changed": 0,
+  "line_counts": {
+    "rust_test_and_support_lines": {
+      "before": 23981,
+      "after": 23621
+    },
+    "gherkin_lines": {
+      "before": 1929,
+      "after": 1920
+    },
+    "production_lines_changed": 0,
+    "method": "Count all Rust files under tests and all inline cfg(test) modules. Count Gherkin lines separately. Production text outside test modules must be unchanged."
+  },
+  "verification": {
+    "rust_tests": "passed",
+    "cucumber_cases": "passed",
+    "documentation_tests": "passed; no documentation tests are defined",
+    "clippy_all_targets_all_features": "passed",
+    "documentation_build": "passed",
+    "format": "passed",
+    "diff_check": "passed",
+    "report_spelling": "passed",
+    "generated_feature_markdown": "passed",
+    "independent_preservation_reviews": "complete; two initially proposed deletions were retained and checked with code faults",
+    "audit_inventory": "matches every remaining Rust test and Cucumber scenario declaration"
+  }
+}

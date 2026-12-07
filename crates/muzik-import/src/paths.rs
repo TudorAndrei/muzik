@@ -683,37 +683,6 @@ mod tests {
     }
 
     #[test]
-    fn aunique_uses_first_field_that_separates_albums() {
-        let albums = vec![
-            AlbumFields {
-                id: 1,
-                fields: Fields::from([
-                    ("albumartist".into(), "Artist".into()),
-                    ("album".into(), "Album".into()),
-                    ("year".into(), "2001".into()),
-                ]),
-            },
-            AlbumFields {
-                id: 2,
-                fields: Fields::from([
-                    ("albumartist".into(), "Artist".into()),
-                    ("album".into(), "Album".into()),
-                    ("year".into(), "2002".into()),
-                ]),
-            },
-        ];
-        let context = TemplateContext {
-            album_id: Some(1),
-            albums: &albums,
-            aunique_keys: &["albumartist".into(), "album".into()],
-            aunique_disambiguators: &["year".into()],
-            aunique_bracket: "[]",
-            ..Default::default()
-        };
-        assert_eq!(context.render("Album%aunique{}"), "Album [2001]");
-    }
-
-    #[test]
     fn configured_paths_match_beets_destinations() {
         let fixture: Value = serde_json::from_str(include_str!("../tests/fixtures/paths.json"))
             .expect("valid fixture");

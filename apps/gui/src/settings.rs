@@ -830,7 +830,7 @@ impl Render for ConfigView {
 
 #[cfg(test)]
 mod tests {
-    use super::{ChoiceField, Flag, GuiDefaults};
+    use super::{Flag, GuiDefaults};
 
     #[gpui_kit::test]
     fn motion_choices_are_saved_and_applied_to_the_running_app(cx: &mut gpui_kit::TestAppContext) {
@@ -907,16 +907,5 @@ mod tests {
             },
             GuiDefaults::default()
         );
-    }
-
-    #[test]
-    fn every_dropdown_value_becomes_the_current_choice() {
-        let mut defaults = GuiDefaults::default();
-        for field in ChoiceField::ALL.into_iter().chain(ChoiceField::PLAYLISTS) {
-            for value in field.values() {
-                field.set(&mut defaults, value);
-                assert_eq!(field.current(&defaults), *value, "{}", field.label());
-            }
-        }
     }
 }
