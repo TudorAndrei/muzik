@@ -31,6 +31,11 @@ Feature: Songs without an album
       | albumartist |
       | track       |
 
+  Scenario: A song that matches a single release stays an album
+    When muzik plans the import of the songs
+    Then the planned album has 1 candidate
+    And the planned album is an album
+
   Scenario: A song alone in its folder joins its album in the library
     Given autotag is off
     And the library has the album "Night Lines" by "Mara Vale" with the MusicBrainz id "old-release"

@@ -47,6 +47,10 @@ Feature: Watchlist sources
       | liked                                                         | spotify:liked                           |
       | https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?si=1 | spotify:playlist:37i9dQZF1DXcBWIGoYBM5M |
 
+  Scenario: Liked songs get their own title
+    When the source "liked" is added
+    Then the source has the title "Liked Songs"
+
   Scenario: Renaming a source keeps the state of its items
     Given the watchlist has the source "https://www.youtube.com/watch?v=abcdefghijk&list=PL_ONE"
     And the video "abcdefghijk" in "PL_ONE" was downloaded to "/music/song.flac"
