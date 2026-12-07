@@ -53,10 +53,10 @@ volumes:
 | --- | --- | --- |
 | `yt-dlp` | The `h3nc4/yt-dlp-slim` image. It has the official `yt-dlp_linux` binary. | Image tag and digest |
 | `bgutil-pot` and the `yt-dlp` plugin | The `ghcr.io/jim60105/bgutil-pot` image. | Image tag and digest |
-| `ffmpeg` and `ffprobe` | The `BtbN/FFmpeg-Builds` release asset `linux64-lgpl-shared` of the FFmpeg 9.0 branch. | `ARG` version and SHA-256 checksum |
+| `ffmpeg` and `ffprobe` | The `FFmpeg-Builds/FFmpeg-Builds` release asset `linux64-lgpl-shared` of the FFmpeg 9.0 branch. | `ARG` version and SHA-256 checksum |
 | `quickjs` | Debian | Debian release |
 
-The Dockerfile pins each image by tag and digest. The `ffmpeg` build is a dated
+The Dockerfile pins each image by tag and digest. The `ffmpeg` build is a month-end
 autobuild of the FFmpeg 9.0 release branch. The build checks its SHA-256
 checksum.
 
@@ -97,9 +97,11 @@ Dependabot opens a pull request each week for the images in the Dockerfile.
 Dependabot cannot track a release asset. Update these values by hand:
 
 - `FFMPEG_BUILD`, `FFMPEG_ARCHIVE`, and `FFMPEG_SHA256` in the Dockerfile. Use
-  a dated `autobuild-*` release of `BtbN/FFmpeg-Builds` and its
-  `linux64-lgpl-shared` asset for the same FFmpeg branch. Get the checksum
-  from the `checksums.sha256` file of the release.
+  the last `autobuild-*` release of a calendar month from `FFmpeg-Builds/FFmpeg-Builds`
+  and its `linux64-lgpl-shared` asset for the same FFmpeg branch. Get the checksum
+  from the `checksums.sha256` file of the release. The upstream
+  [retention policy](https://github.com/FFmpeg-Builds/FFmpeg-Builds#release-retention-policy)
+  keeps month-end builds for two years, but only keeps the last 14 daily builds.
 
 The CI job `Server image` builds the image each week. It also builds the image
 when the server files change. The job runs the tools and the server.
