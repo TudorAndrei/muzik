@@ -18,7 +18,7 @@ RUN mkdir -p /out \
     && tar -xJf /tmp/ffmpeg.tar.xz -C /out --strip-components=1 --wildcards \
     "${FFMPEG_ARCHIVE}/bin/ffmpeg" "${FFMPEG_ARCHIVE}/bin/ffprobe" "${FFMPEG_ARCHIVE}/lib/*.so.*"
 
-FROM rust:1.99.1-trixie AS build
+FROM rust:1.100.0-trixie AS build
 WORKDIR /src
 COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
