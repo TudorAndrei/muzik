@@ -99,6 +99,7 @@ impl Muzik {
             .map(|(index, playlist)| {
                 let rename_title = playlist.title.as_deref().unwrap_or("").to_string();
                 let item = SidebarMenuItem::new(playlist_title(playlist).to_string())
+                    .id(SharedString::from(playlist.playlist_id.clone()))
                     .active(index == self.selected_playlist)
                     .on_click(cx.listener(move |view, _, window, cx| {
                         view.select_playlist(index, rename_title.clone(), window, cx);
@@ -131,7 +132,7 @@ impl Muzik {
                         .v_flex()
                         .gap_2()
                         .w_full()
-                        .child(Input::new(&self.watch_url))
+                        .child(Input::new(&self.watch_url).aria_label("Playlist URL"))
                         .child(if has_playlists { add } else { add.primary() }),
                 ),
             )
@@ -363,7 +364,7 @@ impl Muzik {
             let playlist_id = playlist_id.clone();
             dialog
                 .title("Rename playlist")
-                .child(Input::new(&name))
+                .child(Input::new(&name).aria_label("Playlist name"))
                 .show_cancel(true)
                 .cancel_text("Cancel")
                 .ok_text("Rename")

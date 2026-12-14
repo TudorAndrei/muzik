@@ -9,6 +9,9 @@ license = "GPL-3.0-only"
 [lints]
 workspace = true
 
+[features]
+driver = ["gpui-kit/driver"]
+
 [dependencies]
 anyhow = "1"
 async-channel = "2.5"

@@ -174,7 +174,10 @@ impl Muzik {
                                 div()
                                     .flex_1()
                                     .max_w(px(500.))
-                                    .child(Input::new(&self.spotify_client_id)),
+                                    .child(
+                                        Input::new(&self.spotify_client_id)
+                                            .aria_label("Spotify client ID"),
+                                    ),
                             )
                             .child(Button::new("spotify-save").label("Save client ID").on_click(
                                 move |_, _, cx| {
@@ -358,6 +361,7 @@ fn spotify_playlists_table(
         );
     }
     Table::new()
+        .id("spotify-playlists")
         .accessibility_label("Spotify playlists")
         .child(
             TableHeader::new().child(

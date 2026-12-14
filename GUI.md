@@ -89,6 +89,8 @@ completed files and saved state, and the other jobs continue.
 
 Run `mise run check` for the Rust checks, or `mise run check-release` to add
 the release build. Run `target/debug/muzik-gpui --check-backend` to check the
-startup path. Before
+startup path. In debug builds, pass `--features driver` with
+`GPUI_KIT_DRIVER=stdin` (or `socket:<path>`) to drive real windows via
+`gpui_kit::driver`. Before
 release, open the installed app and check input, focus, decisions,
 cancellation, resize, and light and dark themes on each supported platform.

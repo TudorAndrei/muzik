@@ -2,9 +2,10 @@ use super::*;
 use crate::backend::SoulseekForm;
 use gpui_kit::component::group_box::GroupBoxVariant;
 use gpui_kit::component::input::{NumberInput, Textarea, TextareaState};
+use gpui_kit::component::live_region::LiveRegion;
 use gpui_kit::component::setting::{
     NumberFieldOptions, RenderOptions, SettingField, SettingGroup, SettingItem, SettingPage,
-    Settings,
+    SettingSection, Settings,
 };
 use muzik_core::app_config::MotionPreference;
 use muzik_runner::BandcampStatus;
@@ -788,13 +789,13 @@ impl ConfigView {
 impl Render for ConfigView {
     fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let status = self.status.borrow().clone();
-        let pages = [
+        let general = SettingSection::new("General").pages([
             self.workflow_page(cx),
-            self.accounts_page(cx),
-            self.services_page(),
             self.library_page(cx),
             self.appearance_page(cx),
-        ];
+        ]);
+        let connections = SettingSection::new("Connections")
+            .pages([self.accounts_page(cx), self.services_page()]);
         div()
             .v_flex()
             .size_full()
@@ -804,7 +805,8 @@ impl Render for ConfigView {
                     Settings::new("settings")
                         .with_group_variant(GroupBoxVariant::Outline)
                         .sidebar_width(px(200.))
-                        .pages(pages),
+                        .section(general)
+                        .section(connections),
                 ),
             )
             .child(
@@ -817,7 +819,7 @@ impl Render for ConfigView {
                     .border_t_1()
                     .border_color(cx.theme().border)
                     .bg(cx.theme().background)
-                    .child(div().text_sm().child(status))
+                    .child(LiveRegion::new("settings-status", status).text_sm())
                     .child(
                         Button::new("save-config")
                             .primary()
@@ -855,7 +857,7 @@ mod tests {
             window.render_frame(cx);
             window.within("pages").click(3usize, cx);
             window.render_frame(cx);
-            window.within("settings-sidebar").click("0-4", cx);
+            window.within("settings-sidebar").click("0-0-2", cx);
             window.render_frame(cx);
         })
         .unwrap();

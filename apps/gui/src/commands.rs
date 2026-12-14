@@ -1,6 +1,7 @@
 use crate::Muzik;
 use crate::navigation::{PAGES, Page};
 use gpui_kit::component::command::{Command, CommandGroup, CommandItem, CommandState};
+use gpui_kit::component::dialog::DialogId;
 use gpui_kit::component::input::{Copy, Cut, Paste, Redo, SelectAll, Undo};
 use gpui_kit::component::{IconName, IndexPath, WindowExt as _};
 use gpui_kit::prelude::*;
@@ -9,6 +10,8 @@ use gpui_kit::{
     actions, rems,
 };
 use muzik_runner::library_tasks::LibraryTask;
+use std::cell::Cell;
+use std::rc::Rc;
 
 actions!(
     muzik,
@@ -171,16 +174,21 @@ pub fn open_palette(
     }
     state.update(cx, |state, cx| state.set_query("", window, cx));
     let palette = state.clone();
-    window.open_dialog(cx, move |dialog, _, _| {
+    let dialog_id: Rc<Cell<Option<DialogId>>> = Rc::new(Cell::new(None));
+    let close_id = dialog_id.clone();
+    let id = window.open_dialog(cx, move |dialog, _, _| {
         let palette = palette.clone();
         let view = view.clone();
+        let close_id = close_id.clone();
         dialog
             .close_button(false)
             .p_0()
             .content(move |content, _, _| {
                 let view = view.clone();
+                let close_id = close_id.clone();
                 content.child(
                     Command::new(&palette)
+                        .aria_label("Command palette")
                         .highlight_matches(true)
                         .bordered(false)
                         .placeholder("Go to a page or run a command")
@@ -212,7 +220,11 @@ pub fn open_palette(
                         )
                         .max_h(rems(22.))
                         .on_confirm(move |index, window, cx| {
-                            window.close_dialog(cx);
+                            if let Some(id) = close_id.get() {
+                                window.close_dialog_by_id(id, cx);
+                            } else {
+                                window.close_dialog(cx);
+                            }
                             if let Some(command) = command_at(index) {
                                 let _ = view.update(cx, |view, cx| {
                                     view.run_command(command, window, cx);
@@ -222,5 +234,6 @@ pub fn open_palette(
                 )
             })
     });
+    dialog_id.set(Some(id));
     state.update(cx, |state, cx| state.focus(window, cx));
 }

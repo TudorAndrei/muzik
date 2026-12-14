@@ -23,6 +23,7 @@ use gpui_kit::component::command::CommandState;
 use gpui_kit::component::description_list::DescriptionList;
 use gpui_kit::component::group_box::{GroupBox, GroupBoxVariants};
 use gpui_kit::component::input::{Input, InputEvent, InputState};
+use gpui_kit::component::live_region::LiveRegion;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::progress::Progress;
 use gpui_kit::component::scroll::ScrollableElement;
@@ -716,13 +717,16 @@ impl Muzik {
             .defaults
             .as_ref()
             .map_or_default(|defaults| defaults.output.display().to_string());
+        let status = LiveRegion::new("app-status", short_text(&text, 160))
+            .text_xs()
+            .text_color(color);
+        let status = if self.error.is_some() {
+            status.assertive()
+        } else {
+            status
+        };
         StatusBar::new()
-            .left(
-                div()
-                    .text_xs()
-                    .text_color(color)
-                    .child(short_text(&text, 160)),
-            )
+            .left(status)
             .right(style::mono(output, cx).text_color(cx.theme().muted_foreground))
             .into_any_element()
     }
@@ -738,7 +742,11 @@ impl Muzik {
                         .flex()
                         .items_center()
                         .gap_2()
-                        .child(div().flex_1().child(Input::new(&self.raw)))
+                        .child(
+                            div()
+                                .flex_1()
+                                .child(Input::new(&self.raw).aria_label("URL or path")),
+                        )
                         .child(Button::new("pick-source").label("Choose…").on_click(
                             cx.listener(|_, _, window, cx| Self::pick_source(window, cx)),
                         )),

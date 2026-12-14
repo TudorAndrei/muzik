@@ -1,5 +1,6 @@
 use super::*;
 use crate::watchlist_view::empty_state;
+use gpui_kit::component::live_region::LiveRegion;
 use gpui_kit::component::sheet::Sheet;
 use gpui_kit::component::skeleton::Skeleton;
 use gpui_kit::component::table::{
@@ -261,7 +262,11 @@ impl Muzik {
         page = match &self.library {
             Some(info) if !info.albums.is_empty() || info.singletons > 0 => page
                 .child(self.library_summary(info, cx))
-                .child(Input::new(&self.library_search).cleanable(true))
+                .child(
+                    Input::new(&self.library_search)
+                        .aria_label("Search library")
+                        .cleanable(true),
+                )
                 .child(
                     pages::table_frame()
                         .on_action(cx.listener(|view, _: &OpenSelected, window, cx| {
@@ -291,6 +296,7 @@ impl Muzik {
                 .child(Self::library_summary_skeleton(cx))
                 .child(
                     Input::new(&self.library_search)
+                        .aria_label("Search library")
                         .cleanable(true)
                         .disabled(true),
                 )
@@ -363,7 +369,11 @@ impl Muzik {
         div()
             .v_flex()
             .gap_1()
-            .child(style::meta(facts.join(" · "), cx))
+            .child(
+                LiveRegion::new("library-summary", facts.join(" · "))
+                    .text_xs()
+                    .text_color(cx.theme().muted_foreground),
+            )
             .child(style::meta(formats, cx))
             .child(
                 style::mono(info.directory.display().to_string(), cx)
@@ -445,6 +455,7 @@ fn album_sheet(sheet: Sheet, album: &AlbumRow, cx: &App) -> Sheet {
         );
     }
     let tracks = Table::new()
+        .id("album-tracks")
         .accessibility_label("Album tracks")
         .child(
             TableHeader::new().child(
