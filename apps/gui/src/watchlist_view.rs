@@ -662,12 +662,9 @@ mod tests {
     #[gpui_kit::test]
     fn details_find_unavailable_items_with_empty_or_missing_ids(cx: &mut gpui_kit::TestAppContext) {
         use gpui_kit::AppContext as _;
-        let (handle, main) = cx.update(|cx| {
-            gpui_kit::init(cx);
-            gpui_kit::open_window(gpui_kit::WindowOptions::default(), cx, |window, cx| {
-                cx.new(|cx| super::Muzik::new_with_backend(window, cx, false))
-            })
-            .unwrap()
+        cx.update(gpui_kit::init);
+        let (handle, main) = crate::open_test_window(cx, |window, cx| {
+            cx.new(|cx| super::Muzik::new_with_backend(window, cx, false))
         });
         cx.update_window(handle, |_, _, cx| {
             main.update(cx, |view, _| {

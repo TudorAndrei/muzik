@@ -10,7 +10,7 @@ bolero-generator-derive = { git = "https://github.com/camshaft/bolero", rev = "9
 [workspace.package]
 version = "2.17.1"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 
 [workspace.lints.clippy]
 pedantic = { level = "deny", priority = -1 }

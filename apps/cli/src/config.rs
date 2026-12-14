@@ -17,11 +17,11 @@ pub fn show(path: Option<&Path>) -> anyhow::Result<()> {
     println!("  exists: {}", library_path.exists());
     println!(
         "  directory: {}",
-        library.get("directory").map(value_text).unwrap_or_default()
+        library.get("directory").map_or_default(value_text)
     );
     println!(
         "  database: {}",
-        library.get("library").map(value_text).unwrap_or_default()
+        library.get("library").map_or_default(value_text)
     );
     if library_path.exists() {
         println!("{}", fs::read_to_string(&library_path)?);

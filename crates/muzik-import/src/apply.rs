@@ -97,7 +97,7 @@ impl ApplyOptions {
                 &config
                     .get(&["replace"])
                     .and_then(serde_json::Value::as_object)
-                    .map(|rules| {
+                    .map_or_default(|rules| {
                         rules
                             .iter()
                             .filter_map(|(pattern, value)| {
@@ -106,8 +106,7 @@ impl ApplyOptions {
                                     .map(|replacement| (pattern.clone(), replacement.to_owned()))
                             })
                             .collect::<Vec<_>>()
-                    })
-                    .unwrap_or_default(),
+                    }),
                 config
                     .get(&["max_filename_length"])
                     .and_then(serde_json::Value::as_u64)
@@ -793,8 +792,7 @@ pub(crate) fn item_destination(
 ) -> Result<PathBuf, ApplyError> {
     let extension = source
         .extension()
-        .map(|value| format!(".{}", value.to_string_lossy()))
-        .unwrap_or_default();
+        .map_or_default(|value| format!(".{}", value.to_string_lossy()));
     let relative = options
         .paths
         .destination(kind, context, &extension, &options.sanitizer)?;

@@ -60,8 +60,7 @@ fn youtube<O: WorkflowOperations + ?Sized>(
     let from_description = metadata
         .get("description")
         .and_then(Value::as_str)
-        .map(chapters::parse_tracklist)
-        .unwrap_or_default();
+        .map_or_default(chapters::parse_tracklist);
     if !from_description.is_empty() {
         return Ok(from_description);
     }

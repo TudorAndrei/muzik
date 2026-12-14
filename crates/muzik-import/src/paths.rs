@@ -288,8 +288,7 @@ impl TemplateContext<'_> {
                 let value = album
                     .fields
                     .get(key)
-                    .map(|value| self.for_path(value))
-                    .unwrap_or_default();
+                    .map_or_default(|value| self.for_path(value));
                 return if value.is_empty() {
                     String::new()
                 } else {
@@ -749,8 +748,7 @@ mod tests {
         for case in fixture["sanitization"].as_array().unwrap() {
             let replacements: Vec<(String, String)> = case
                 .get("replacements")
-                .map(|rules| serde_json::from_value(rules.clone()).unwrap())
-                .unwrap_or_default();
+                .map_or_default(|rules| serde_json::from_value(rules.clone()).unwrap());
             assert_eq!(
                 PathSanitizer::new(&replacements, 0)
                     .unwrap()

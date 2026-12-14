@@ -173,7 +173,7 @@ impl LibraryTable {
         match column {
             LibraryColumn::Artist => album.artist.clone(),
             LibraryColumn::Album => album.title.clone(),
-            LibraryColumn::Year => album.year.map(|year| year.to_string()).unwrap_or_default(),
+            LibraryColumn::Year => album.year.map_or_default(|year| year.to_string()),
             LibraryColumn::Tracks => album.tracks.len().to_string(),
             LibraryColumn::Length => duration(album.length()),
             LibraryColumn::Format => album.format(),

@@ -840,17 +840,16 @@ mod tests {
         use muzik_core::paths::Paths;
         let directory = tempfile::tempdir().unwrap();
         let paths = Paths::under(directory.path());
-        let (handle, main) = cx.update(|cx| {
+        cx.update(|cx| {
             gpui_kit::init(cx);
             cx.set_reduce_motion(false);
-            gpui_kit::open_window(gpui_kit::WindowOptions::default(), cx, |window, cx| {
-                cx.new(|cx| {
-                    let mut main = super::Muzik::new_with_backend(window, cx, false);
-                    main.apply_defaults(app_config::load_gui_defaults(&paths), cx);
-                    main
-                })
+        });
+        let (handle, main) = crate::open_test_window(cx, |window, cx| {
+            cx.new(|cx| {
+                let mut main = super::Muzik::new_with_backend(window, cx, false);
+                main.apply_defaults(app_config::load_gui_defaults(&paths), cx);
+                main
             })
-            .unwrap()
         });
         cx.update_window(handle, |_, window, cx| {
             window.render_frame(cx);

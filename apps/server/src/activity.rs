@@ -184,9 +184,7 @@ fn job_rows(jobs: &[OpenJob], progress: &HashMap<String, Progress>) -> (Vec<JobR
 pub fn decision_card(target: Target, job_id: String, job: &str, question: &Value) -> DecisionCard {
     let kind = choices::kind(question);
     let suggested = choices::suggestion(question);
-    let mut note = choices::note(question)
-        .map(str::to_owned)
-        .unwrap_or_default();
+    let mut note = choices::note(question).map_or_default(str::to_owned);
     if let Some(agent) = question
         .pointer("/payload/agent")
         .filter(|agent| agent.is_object())
@@ -211,8 +209,7 @@ pub fn decision_card(target: Target, job_id: String, job: &str, question: &Value
                 start: chapter["start"].as_u64().unwrap_or(0),
                 end: chapter["end"]
                     .as_u64()
-                    .map(|end| end.to_string())
-                    .unwrap_or_default(),
+                    .map_or_default(|end| end.to_string()),
                 title: chapter["title"].as_str().unwrap_or_default().to_owned(),
             })
             .collect()

@@ -206,7 +206,7 @@ fn pending_of(snapshot: &Snapshot, playlist_id: &str) -> Vec<PendingItem> {
     snapshot
         .document
         .playlist(playlist_id)
-        .map(|playlist| {
+        .map_or_default(|playlist| {
             playlist
                 .pending(&snapshot.holds)
                 .into_iter()
@@ -216,7 +216,6 @@ fn pending_of(snapshot: &Snapshot, playlist_id: &str) -> Vec<PendingItem> {
                 })
                 .collect()
         })
-        .unwrap_or_default()
 }
 
 /// # Errors

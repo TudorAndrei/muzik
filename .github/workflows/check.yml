@@ -134,7 +134,7 @@ jobs:
       - uses: jdx/mr-boxington-action@v1
         if: env.CODE == 'true'
         with:
-          toolchain: "1.99.1"
+          toolchain: "1.100.1"
       - name: Run the hk checks
         env:
           # mise-action already put the tools on PATH. With HK_MISE, hk would
@@ -232,6 +232,6 @@ jobs:
           install_args: rust mr-boxington hk cargo-binstall cargo:cargo-nextest
       - uses: jdx/mr-boxington-action@v1
         with:
-          toolchain: "1.99.1"
+          toolchain: "1.100.1"
       - run: cargo nextest run --manifest-path apps/gui/Cargo.toml --locked --profile ci
       - run: cargo run --manifest-path apps/gui/Cargo.toml --locked -- --version

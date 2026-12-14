@@ -341,23 +341,22 @@ mod tests {
     fn retry_stays_visible_when_error_details_scroll(cx: &mut gpui_kit::TestAppContext) {
         use gpui_kit::AppContext as _;
         use gpui_kit::test::TestWindowExt as _;
-        let (handle, main) = cx.update(|cx| {
-            gpui_kit::init(cx);
-            gpui_kit::open_window(gpui_kit::WindowOptions::default(), cx, |window, cx| {
-                cx.new(|cx| {
-                    let mut main = super::Muzik::new_with_backend(window, cx, false);
-                    main.watchlist = serde_json::from_value(json!({"playlists":[{
-                        "playlist_id":"PL1", "url":"https://youtube.com/playlist?list=PL1", "items":[{
-                            "position":1, "title":"Failed download", "video_id":"abc",
-                            "last_error":"A long error message that extends beyond the viewport",
-                            "summary":"Failed", "primary_action":{"action":"retry", "label":"Retry"},
-                            "actions":{"retry":{"enabled":true}}
-                        }]
-                    }]})).unwrap();
-                    main.sync_watch_table(cx);
-                    main
-                })
-            }).unwrap()
+        cx.update(gpui_kit::init);
+        let (handle, main) = crate::open_test_window(cx, |window, cx| {
+            cx.new(|cx| {
+                let mut main = super::Muzik::new_with_backend(window, cx, false);
+                main.watchlist = serde_json::from_value(json!({"playlists":[{
+                    "playlist_id":"PL1", "url":"https://youtube.com/playlist?list=PL1", "items":[{
+                        "position":1, "title":"Failed download", "video_id":"abc",
+                        "last_error":"A long error message that extends beyond the viewport",
+                        "summary":"Failed", "primary_action":{"action":"retry", "label":"Retry"},
+                        "actions":{"retry":{"enabled":true}}
+                    }]
+                }]}))
+                .unwrap();
+                main.sync_watch_table(cx);
+                main
+            })
         });
         cx.update_window(handle, |_, window, cx| {
             window.render_frame(cx);

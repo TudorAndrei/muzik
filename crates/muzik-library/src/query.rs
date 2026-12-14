@@ -498,9 +498,7 @@ mod tests {
     fn item(id: i64, year: Option<Value>) -> Item {
         Item {
             id,
-            fields: year
-                .map(|year| Fields::from([("year".to_owned(), year)]))
-                .unwrap_or_default(),
+            fields: year.map_or_default(|year| Fields::from([("year".to_owned(), year)])),
             attributes: Fields::new(),
         }
     }
