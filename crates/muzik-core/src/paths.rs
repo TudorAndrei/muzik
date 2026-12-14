@@ -154,9 +154,8 @@ fn home() -> PathBuf {
 /// Return `current` with the Homebrew and mise tool folders added once at the end.
 #[must_use]
 pub fn tool_path(current: Option<std::ffi::OsString>, home: Option<PathBuf>) -> Vec<PathBuf> {
-    let mut paths: Vec<PathBuf> = current
-        .map(|value| std::env::split_paths(&value).collect())
-        .unwrap_or_default();
+    let mut paths: Vec<PathBuf> =
+        current.map_or_default(|value| std::env::split_paths(&value).collect());
     let extra = [
         Some(PathBuf::from("/opt/homebrew/bin")),
         Some(PathBuf::from("/usr/local/bin")),

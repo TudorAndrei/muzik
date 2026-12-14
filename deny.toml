@@ -1,14 +1,11 @@
 [advisories]
 ignore = [
-    { id = "RUSTSEC-2024-0384", reason = "instant is unmaintained; only gpui-kit 0.10 pulls it in" },
-    { id = "RUSTSEC-2024-0436", reason = "paste is unmaintained; only gpui-kit 0.10 pulls it in" },
-    { id = "RUSTSEC-2025-0134", reason = "rustls-pemfile is unmaintained; only gpui-kit 0.10 pulls it in" },
-    { id = "RUSTSEC-2026-0206", reason = "rustybuzz is unmaintained; only gpui-kit 0.10 pulls it in" },
-    { id = "RUSTSEC-2026-0192", reason = "ttf-parser is unmaintained; only gpui-kit 0.10 pulls it in" },
-    { id = "RUSTSEC-2026-0370", reason = "zvariant is unmaintained; the Linux backend of gpui-kit 0.10 and the CLI keyring secret-service store still need it" },
-    { id = "RUSTSEC-2026-0371", reason = "zbus_names is unmaintained; the Linux backend of gpui-kit 0.10 and the CLI keyring secret-service store still need it" },
-    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive is unmaintained; the Linux backend of gpui-kit 0.10 and the CLI keyring secret-service store still need it" },
-    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; the rspotify token types, musicbrainz_rs and gpui-kit 0.10 still need it" },
+    { id = "RUSTSEC-2024-0436", reason = "paste is unmaintained; only gpui-kit 1.0 pulls it in" },
+    { id = "RUSTSEC-2026-0192", reason = "ttf-parser is unmaintained; only gpui-kit 1.0 pulls it in" },
+    { id = "RUSTSEC-2026-0370", reason = "zvariant is unmaintained; the Linux backend of gpui-kit 1.0 and the CLI keyring secret-service store still need it" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names is unmaintained; the Linux backend of gpui-kit 1.0 and the CLI keyring secret-service store still need it" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive is unmaintained; the Linux backend of gpui-kit 1.0 and the CLI keyring secret-service store still need it" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; the rspotify token types and musicbrainz_rs still need it" },
     { id = "RUSTSEC-2026-0542", reason = "humantime is unmaintained; only cucumber 0.23 pulls it in for the feature tests" },
 ]
 
@@ -23,6 +20,7 @@ allow = [
     "Apache-2.0 WITH LLVM-exception",
     "BSD-3-Clause",
     "BSD-2-Clause",
+    "BSL-1.0",
     "0BSD",
     "CC0-1.0",
     "ISC",

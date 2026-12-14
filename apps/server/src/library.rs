@@ -166,7 +166,7 @@ struct Summary {
 }
 
 fn year_text(year: Option<i64>) -> String {
-    year.map(|year| year.to_string()).unwrap_or_default()
+    year.map_or_default(|year| year.to_string())
 }
 
 fn summary(info: &LibraryInfo, shown: usize) -> Summary {
@@ -368,8 +368,8 @@ pub async fn page(cx: &Cx) -> Result<impl View> {
                     placeholder="Search artist, album, genre, label or year"
                     autocomplete="off"
                 >
-                <input type="hidden" name="sort" value=(here.sort.as_ref().map(word).unwrap_or_default())>
-                <input type="hidden" name="dir" value=(here.dir.as_ref().map(word).unwrap_or_default())>
+                <input type="hidden" name="sort" value=(here.sort.as_ref().map_or_default(word))>
+                <input type="hidden" name="dir" value=(here.dir.as_ref().map_or_default(word))>
                 <button class="primary" type="submit">"Search"</button>
                 <a class="button" href=(reload)>"Refresh"</a>
             </form>

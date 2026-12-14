@@ -23,6 +23,7 @@ use gpui_kit::component::command::CommandState;
 use gpui_kit::component::description_list::DescriptionList;
 use gpui_kit::component::group_box::{GroupBox, GroupBoxVariants};
 use gpui_kit::component::input::{Input, InputEvent, InputState};
+use gpui_kit::component::live_region::LiveRegion;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::progress::Progress;
 use gpui_kit::component::scroll::ScrollableElement;
@@ -517,8 +518,9 @@ impl Muzik {
             .watchlist
             .playlists
             .get(self.selected_playlist)
-            .map(|playlist| watch_table::rows(playlist, self.filter, self.activity.queued_items()))
-            .unwrap_or_default();
+            .map_or_default(|playlist| {
+                watch_table::rows(playlist, self.filter, self.activity.queued_items())
+            });
         self.watch_table.update(cx, |state, cx| {
             state.delegate_mut().set_rows(rows);
             cx.notify();
@@ -714,15 +716,17 @@ impl Muzik {
         let output = self
             .defaults
             .as_ref()
-            .map(|defaults| defaults.output.display().to_string())
-            .unwrap_or_default();
+            .map_or_default(|defaults| defaults.output.display().to_string());
+        let status = LiveRegion::new("app-status", short_text(&text, 160))
+            .text_xs()
+            .text_color(color);
+        let status = if self.error.is_some() {
+            status.assertive()
+        } else {
+            status
+        };
         StatusBar::new()
-            .left(
-                div()
-                    .text_xs()
-                    .text_color(color)
-                    .child(short_text(&text, 160)),
-            )
+            .left(status)
             .right(style::mono(output, cx).text_color(cx.theme().muted_foreground))
             .into_any_element()
     }
@@ -738,7 +742,11 @@ impl Muzik {
                         .flex()
                         .items_center()
                         .gap_2()
-                        .child(div().flex_1().child(Input::new(&self.raw)))
+                        .child(
+                            div()
+                                .flex_1()
+                                .child(Input::new(&self.raw).aria_label("URL or path")),
+                        )
                         .child(Button::new("pick-source").label("Choose…").on_click(
                             cx.listener(|_, _, window, cx| Self::pick_source(window, cx)),
                         )),
@@ -1467,13 +1475,17 @@ fn main() -> std::process::ExitCode {
             window_min_size: Some(size(px(960.), px(600.))),
             ..TitleBar::window_options()
         };
-        if let Err(error) = gpui_kit::open_window(options, cx, |window, cx| {
+        let window = gpui_kit::open_window(options, cx, |window, cx| {
             cx.new(|cx| Muzik::new(window, cx))
-        }) {
-            tracing::error!(%error, "the main window did not open");
-            eprintln!("open main window: {error}");
-            cx.quit();
-        }
+        });
+        cx.spawn(async move |cx| {
+            if let Err(error) = window.await {
+                tracing::error!(%error, "the main window did not open");
+                eprintln!("open main window: {error}");
+                cx.update(|cx| cx.quit());
+            }
+        })
+        .detach();
     });
     std::process::ExitCode::SUCCESS
 }
@@ -1485,23 +1497,36 @@ fn check_backend() -> anyhow::Result<()> {
 }
 
 #[cfg(test)]
+pub(crate) fn open_test_window(
+    cx: &mut gpui_kit::TestAppContext,
+    build: impl FnOnce(&mut Window, &mut App) -> Entity<Muzik>,
+) -> (AnyWindowHandle, Entity<Muzik>) {
+    let mut content = None;
+    let window = cx.add_window(|window, cx| {
+        let view = build(window, cx);
+        content = Some(view.clone());
+        gpui_kit::base::Root::new(view, window, cx)
+    });
+    (window.into(), content.expect("window builder ran"))
+}
+
+#[cfg(test)]
 mod tests {
-    use super::{Muzik, merge_thumbnail_paths};
+    use super::{Muzik, merge_thumbnail_paths, open_test_window};
     use gpui_kit::component::WindowExt as _;
     use gpui_kit::test::TestWindowExt;
-    use gpui_kit::{AppContext, Focusable as _, TestAppContext, WindowOptions};
+    use gpui_kit::{AppContext, Focusable as _, TestAppContext};
     use serde_json::json;
     use std::collections::HashSet;
 
     #[gpui_kit::test]
     fn the_keyboard_opens_the_selected_album_and_leaves_the_table(cx: &mut TestAppContext) {
-        let (handle, main) = cx.update(|cx| {
+        cx.update(|cx| {
             gpui_kit::init(cx);
             super::commands::init(cx);
-            gpui_kit::open_window(WindowOptions::default(), cx, |window, cx| {
-                cx.new(|cx| Muzik::new_with_backend(window, cx, false))
-            })
-            .unwrap()
+        });
+        let (handle, main) = open_test_window(cx, |window, cx| {
+            cx.new(|cx| Muzik::new_with_backend(window, cx, false))
         });
         cx.update(|cx| {
             main.update(cx, |view, cx| {
@@ -1549,12 +1574,9 @@ mod tests {
     fn chapter_inputs_follow_the_active_choice_and_keep_edits_during_progress(
         cx: &mut TestAppContext,
     ) {
-        let (handle, main) = cx.update(|cx| {
-            gpui_kit::init(cx);
-            gpui_kit::open_window(WindowOptions::default(), cx, |window, cx| {
-                cx.new(|cx| Muzik::new_with_backend(window, cx, false))
-            })
-            .unwrap()
+        cx.update(gpui_kit::init);
+        let (handle, main) = open_test_window(cx, |window, cx| {
+            cx.new(|cx| Muzik::new_with_backend(window, cx, false))
         });
         cx.update_window(handle, |_, window, cx| {
             main.update(cx, |view, cx| {
@@ -1632,13 +1654,12 @@ mod tests {
 
     #[gpui_kit::test]
     fn keyboard_shortcuts_and_command_palette_switch_pages(cx: &mut TestAppContext) {
-        let (window, main) = cx.update(|cx| {
+        cx.update(|cx| {
             gpui_kit::init(cx);
             super::commands::init(cx);
-            gpui_kit::open_window(WindowOptions::default(), cx, |window, cx| {
-                cx.new(|cx| Muzik::new_with_backend(window, cx, false))
-            })
-            .unwrap()
+        });
+        let (window, main) = open_test_window(cx, |window, cx| {
+            cx.new(|cx| Muzik::new_with_backend(window, cx, false))
         });
         cx.run_until_parked();
         cx.simulate_keystrokes(window, "secondary-3");

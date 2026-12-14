@@ -109,11 +109,7 @@ pub fn check_library(args: &SoulseekCheckLibrary) -> anyhow::Result<()> {
                 ),
                 Some((candidate, score)) => {
                     let id = candidate_id(&candidate)?;
-                    let suggested = candidate
-                        .files
-                        .first()
-                        .map(file_quality_label)
-                        .unwrap_or_default();
+                    let suggested = candidate.files.first().map_or_default(file_quality_label);
                     save_candidate(
                         &paths::cache_dir(),
                         &id,
@@ -401,8 +397,7 @@ fn write_sidecar(root: &Path, saved: &CachedCandidate) -> anyhow::Result<()> {
         .candidate
         .files
         .first()
-        .map(|file| format!("{}:{}", saved.candidate.username, file.name))
-        .unwrap_or_default();
+        .map_or_default(|file| format!("{}:{}", saved.candidate.username, file.name));
     let metadata = json!({
         "version": 1,
         "source": "soulseek",

@@ -43,8 +43,7 @@ pub fn scan(directory: &Path) -> io::Result<Vec<DownloadedItem>> {
         let name = entry.file_name().to_string_lossy().into_owned();
         let stem = path
             .file_stem()
-            .map(|stem| stem.to_string_lossy().into_owned())
-            .unwrap_or_default();
+            .map_or_default(|stem| stem.to_string_lossy().into_owned());
         let modified_at = metadata.modified()?;
         let mtime = modified_at
             .duration_since(UNIX_EPOCH)

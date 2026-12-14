@@ -117,8 +117,7 @@ fn album_row(album: &Album, tracks: Vec<Track>) -> AlbumRow {
         path: tracks
             .iter()
             .find_map(|track| track.path.as_deref()?.parent())
-            .map(|path| path.display().to_string())
-            .unwrap_or_default(),
+            .map_or_default(|path| path.display().to_string()),
         tracks,
     }
 }
@@ -216,12 +215,11 @@ pub fn date(added: f64) -> String {
         .ok()
         .filter(|stamp| *stamp > 0)
         .and_then(|stamp| jiff::Timestamp::from_second(stamp).ok())
-        .map(|at| {
+        .map_or_default(|at| {
             at.to_zoned_datetime(jiff::tz::TimeZone::system())
                 .strftime("%Y-%m-%d")
                 .to_string()
         })
-        .unwrap_or_default()
 }
 
 #[cfg(test)]

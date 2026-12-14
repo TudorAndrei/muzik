@@ -71,14 +71,13 @@ impl Source for Spotify {
         let artists = track
             .get("artists")
             .and_then(Value::as_array)
-            .map(|artists| {
+            .map_or_default(|artists| {
                 artists
                     .iter()
                     .filter_map(Value::as_str)
                     .collect::<Vec<_>>()
                     .join(", ")
-            })
-            .unwrap_or_default();
+            });
         let query = format!("{artists} - {title}");
         let root = download_folder(adapter, item)?;
         let settings = adapter.prepared.settings;
@@ -197,16 +196,13 @@ fn items(document: &Value) -> Result<LoadedSource, JobError> {
     let mut occurrences = HashMap::<String, usize>::new();
     let mut items = Vec::new();
     for (track, position) in entries.iter().zip(1_u64..) {
-        let artists = track["artists"]
-            .as_array()
-            .map(|values| {
-                values
-                    .iter()
-                    .filter_map(Value::as_str)
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            })
-            .unwrap_or_default();
+        let artists = track["artists"].as_array().map_or_default(|values| {
+            values
+                .iter()
+                .filter_map(Value::as_str)
+                .collect::<Vec<_>>()
+                .join(", ")
+        });
         let title = track["title"].as_str().unwrap_or("Unknown track");
         let label = if artists.is_empty() {
             title.to_owned()

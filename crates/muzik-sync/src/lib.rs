@@ -117,8 +117,7 @@ impl Target {
         let targets = config.get(SECTION).and_then(Value::as_object);
         let Some(entry) = targets.and_then(|targets| targets.get(name)) else {
             let names = targets
-                .map(|targets| targets.keys().cloned().collect::<Vec<_>>().join(", "))
-                .unwrap_or_default();
+                .map_or_default(|targets| targets.keys().cloned().collect::<Vec<_>>().join(", "));
             return Err(Error::Message(if names.is_empty() {
                 format!("no sync target named {name}; add one with `muzik config set-sync-target`")
             } else {
@@ -461,8 +460,7 @@ pub fn transfer(transfer: &Transfer) -> Result<()> {
     let extension = transfer
         .destination
         .extension()
-        .map(|extension| extension.to_string_lossy())
-        .unwrap_or_default();
+        .map_or_default(|extension| extension.to_string_lossy());
     // Keep the extension for ffmpeg and the marker for interrupted-run cleanup.
     // Close the allocation handle before external tools open the path on Windows.
     let prefix = format!(".{PARTIAL}.");

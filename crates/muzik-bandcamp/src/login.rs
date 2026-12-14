@@ -284,8 +284,7 @@ pub fn status(paths: &Paths) -> Status {
         None => Status {
             logged_in: false,
             user: fs::read_to_string(paths.bandcamp_user())
-                .map(|user| user.trim().to_owned())
-                .unwrap_or_default(),
+                .map_or_default(|user| user.trim().to_owned()),
         },
     }
 }

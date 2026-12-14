@@ -285,8 +285,7 @@ impl Tracks {
         let text = |name: &str| {
             item.field(name)
                 .and_then(sql_text)
-                .map(str::trim)
-                .unwrap_or_default()
+                .map_or_default(str::trim)
                 .to_owned()
         };
         let artist = text("artist");
@@ -299,8 +298,7 @@ impl Tracks {
             (true, false) => title.clone(),
             _ => path
                 .file_stem()
-                .map(|stem| stem.to_string_lossy().into_owned())
-                .unwrap_or_default(),
+                .map_or_default(|stem| stem.to_string_lossy().into_owned()),
         };
         self.all.push(Track {
             path,
@@ -380,8 +378,7 @@ impl Tracks {
         self.albums
             .get(&(key(artist), key(album)))
             .and_then(|id| self.by_album.get(id))
-            .map(|indexes| self.tracks(indexes))
-            .unwrap_or_default()
+            .map_or_default(|indexes| self.tracks(indexes))
     }
 
     fn song(&self, artists: &[&str], title: &str) -> Vec<&Track> {
@@ -394,8 +391,7 @@ impl Tracks {
             .flat_map(|artist| [key(artist), key(primary(artist))])
             .find_map(|artist| self.by_song.get(&(artist, title.clone())))
             .and_then(|indexes| indexes.first())
-            .map(|index| self.one(Some(*index)))
-            .unwrap_or_default()
+            .map_or_default(|index| self.one(Some(*index)))
     }
 
     fn find(&self, item: &WatchItem) -> Vec<&Track> {
@@ -450,8 +446,7 @@ impl Tracks {
         self.by_title_album
             .get(&(key(title), key(album)))
             .filter(|indexes| indexes.len() == 1)
-            .map(|indexes| self.tracks(indexes))
-            .unwrap_or_default()
+            .map_or_default(|indexes| self.tracks(indexes))
     }
 
     fn youtube(&self, item: &WatchItem) -> Vec<&Track> {

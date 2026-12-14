@@ -124,8 +124,7 @@ impl<T: Eq + Hash> State<T> {
     fn held(&self, thread: &T) -> Vec<(Gate, u64)> {
         self.threads
             .get(thread)
-            .map(|context| context.held.clone())
-            .unwrap_or_default()
+            .map_or_default(|context| context.held.clone())
     }
 
     fn describe(&self) -> GatesSnapshot {

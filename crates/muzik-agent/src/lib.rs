@@ -234,8 +234,7 @@ pub fn prompt(kind: DecisionKind, payload: &Value, options: &[(String, Value)]) 
             .first()
             .and_then(|path| Path::new(path).parent())
             .and_then(Path::file_name)
-            .map(|name| name.to_string_lossy().into_owned())
-            .unwrap_or_default();
+            .map_or_default(|name| name.to_string_lossy().into_owned());
         let _ = writeln!(
             text,
             "You choose the release for one album in a music tagging tool."
@@ -252,8 +251,7 @@ pub fn prompt(kind: DecisionKind, payload: &Value, options: &[(String, Value)]) 
         for path in paths.iter().take(MAX_FILES) {
             let name = Path::new(path)
                 .file_stem()
-                .map(|stem| stem.to_string_lossy().into_owned())
-                .unwrap_or_default();
+                .map_or_default(|stem| stem.to_string_lossy().into_owned());
             let _ = writeln!(text, "- {name}");
         }
         if let Some(more) = paths.len().checked_sub(MAX_FILES).filter(|more| *more > 0) {

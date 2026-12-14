@@ -340,8 +340,7 @@ fn refresh_chapters_with(
         found = metadata
             .get("description")
             .and_then(Value::as_str)
-            .map(chapters::parse_tracklist)
-            .unwrap_or_default();
+            .map_or_default(chapters::parse_tracklist);
     }
     if found.is_empty() {
         let comments = fetch(true)?;

@@ -16,8 +16,7 @@ pub fn default_config_path() -> PathBuf {
         let path = if path.starts_with("~") {
             env::var_os("HOME")
                 .or_else(|| env::var_os("USERPROFILE"))
-                .map(PathBuf::from)
-                .unwrap_or_default()
+                .map_or_default(PathBuf::from)
                 .join(path.strip_prefix("~").unwrap_or(&path))
         } else {
             path
@@ -32,8 +31,7 @@ pub fn default_config_path() -> PathBuf {
 
     let home = env::var_os("HOME")
         .or_else(|| env::var_os("USERPROFILE"))
-        .map(PathBuf::from)
-        .unwrap_or_default();
+        .map_or_default(PathBuf::from);
     let fallback = home.join(".config");
     let mut directories = vec![fallback.clone()];
     if cfg!(target_os = "macos") {

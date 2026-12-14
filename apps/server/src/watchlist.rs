@@ -511,13 +511,11 @@ fn build_board(
     let mut place = Place {
         source: source
             .as_ref()
-            .map(|listing| listing.playlist.playlist_id.clone())
-            .unwrap_or_default(),
+            .map_or_default(|listing| listing.playlist.playlist_id.clone()),
         filter: requested.filter,
         item: asked
             .filter(|listing| listing.has(&requested.item))
-            .map(|_| requested.item.clone())
-            .unwrap_or_default(),
+            .map_or_default(|_| requested.item.clone()),
         page: asked.and(requested.page),
     };
     let (detail, wanted) = source
@@ -1037,8 +1035,7 @@ async fn item_card(cx: &Cx, card: Card, source: String, run: String) -> Result<i
     let thumb = card
         .thumb
         .clone()
-        .map(|id| href!(thumbnail, thumbnail_id: id.as_str()).resolve(cx))
-        .unwrap_or_default();
+        .map_or_default(|id| href!(thumbnail, thumbnail_id: id.as_str()).resolve(cx));
     Ok(view! {
         <div class="ic">
             <div class="ic-thumb">
@@ -1375,7 +1372,16 @@ fn retry_all(
     report
 }
 
-path_param!(thumbnail_id);
+#[expect(
+    clippy::empty_enums,
+    reason = "topcoat::path_param! expands to an empty marker enum"
+)]
+mod thumbnail_param {
+    use super::path_param;
+
+    path_param!(pub thumbnail_id);
+}
+use thumbnail_param::thumbnail_id;
 
 #[route(GET "/watchlist/thumbnail/{thumbnail_id}")]
 pub async fn thumbnail(

@@ -619,15 +619,13 @@ fn fill_from_sidecar(item: &mut MatchItem, sidecar: Option<&serde_json::Value>, 
     if item.title.is_empty() {
         item.title = path
             .file_stem()
-            .map(|value| value.to_string_lossy().into_owned())
-            .unwrap_or_default();
+            .map_or_default(|value| value.to_string_lossy().into_owned());
     }
     if item.album.is_empty() {
         item.album = path
             .parent()
             .and_then(|parent| parent.file_name())
-            .map(|value| value.to_string_lossy().into_owned())
-            .unwrap_or_default();
+            .map_or_default(|value| value.to_string_lossy().into_owned());
     }
 }
 

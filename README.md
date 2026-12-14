@@ -176,7 +176,7 @@ In Home Manager, use `home.packages` in place of `environment.systemPackages`.
 
 To build with the `nixpkgs` of your own system, add
 `inputs.muzik.inputs.nixpkgs.follows = "nixpkgs";`. That `nixpkgs` must have
-Rust 1.99 or later.
+Rust 1.100 or later.
 
 For development, install from a source checkout:
 
