@@ -42,7 +42,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@v5
         if: inputs.tag == ''
         with:
           install_args: rust mr-boxington cocogitto hk cargo-binstall cargo:cargo-edit
@@ -111,7 +111,7 @@ jobs:
             libfontconfig-dev libwayland-dev \
             libxkbcommon-x11-dev libx11-xcb-dev libssl-dev libzstd-dev \
             vulkan-validationlayers libvulkan1
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@v5
         with:
           install_args: rust mr-boxington cargo-binstall cargo:cargo-auditable cargo:cargo-about
       - uses: jdx/mr-boxington-action@v1
