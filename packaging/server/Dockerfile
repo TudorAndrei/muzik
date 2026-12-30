@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM h3nc4/yt-dlp-slim:latest@sha256:34a07c5f2c4ccd7a11b21e8a934aad5444deae88a5b437e48debd3435ac9d21a AS yt-dlp
+FROM h3nc4/yt-dlp-slim:latest@sha256:6d8b7f1a6c97eab249b514875fdfe0161352ac79d92ffef45d5c475f90ca26f3 AS yt-dlp
 
 FROM ghcr.io/jim60105/bgutil-pot:v0.8.1@sha256:289d82576a24bb68bac6f19f499facc74b494f04eb499ae6fa51b27c77c64d31 AS bgutil-pot
 
