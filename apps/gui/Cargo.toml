@@ -15,7 +15,7 @@ driver = ["gpui-kit/driver"]
 [dependencies]
 anyhow = "1"
 async-channel = "2.5"
-gpui-kit = "~1.0"
+gpui-kit = "~1.1"
 keyring = "4.2"
 serde_json = "1"
 muzik-core = { path = "../../crates/muzik-core" }
@@ -30,5 +30,5 @@ tracing-appender = "0.2"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 [dev-dependencies]
-gpui-kit = { version = "~1.0", features = ["test-support"] }
+gpui-kit = { version = "~1.1", features = ["test-support"] }
 tempfile = "3"
